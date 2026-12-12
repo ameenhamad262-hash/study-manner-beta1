@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Local demo database and secrets
+study_manner.db
+*.db
+.env
+.env.*
+!env.example
+
+# Tools
+.vercel/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
