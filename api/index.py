@@ -15,10 +15,13 @@ from backend.config import DATABASE_URL, LOCAL_HOST, LOCAL_PORT  # noqa: E402
 from backend.database import create_local_schema  # noqa: E402
 from backend.web import StudyMannerHandler  # noqa: E402
 
-handler = StudyMannerHandler
+
+class handler(StudyMannerHandler):  # noqa: N801 - Vercel looks for a top-level class named `handler`.
+    """The request handler Vercel runs for /api/index."""
+
 
 if __name__ == "__main__":
     if not DATABASE_URL:
         create_local_schema()
     print(f"Study Manner running at http://{LOCAL_HOST}:{LOCAL_PORT}", flush=True)
-    ThreadingHTTPServer((LOCAL_HOST, LOCAL_PORT), StudyMannerHandler).serve_forever()
+    ThreadingHTTPServer((LOCAL_HOST, LOCAL_PORT), handler).serve_forever()
