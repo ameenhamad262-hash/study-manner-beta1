@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Manner</title>
+  <meta name="description" content="Deadlines, study sessions and study time for your courses.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <div id="message" class="message" role="status" aria-live="polite"></div>
+
+  <main id="sign-in" class="sign-in">
+    <div class="sign-in-box">
+      <p class="product">Study Manner</p>
+      <p class="product-line">Deadlines, study sessions and study time for your courses.</p>
+      <h1 id="auth-heading">Sign in</h1>
+      <form id="auth-form" class="form">
+        <label id="name-field" hidden>Your name<input name="name" autocomplete="name" maxlength="160"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+          <span class="field-hint">At least 8 characters.</span></label>
+        <button id="auth-submit" class="button primary wide">Sign in</button>
+      </form>
+      <button id="auth-switch" class="link" type="button">Create an account</button>
+    </div>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <p class="product">Study Manner</p>
+      <nav id="nav" aria-label="Pages">
+        <a href="#overview" data-page="overview">Overview</a>
+        <a href="#tasks" data-page="tasks">Tasks</a>
+        <a href="#schedule" data-page="schedule">Schedule</a>
+        <a href="#subjects" data-page="subjects">Subjects</a>
+        <a href="#progress" data-page="progress">Progress</a>
+        <a href="#reminders" data-page="reminders">Reminders <span id="reminder-count" class="count"></span></a>
+      </nav>
+      <div class="account">
+        <span id="student-name"></span>
+        <button id="sign-out" class="link" type="button">Sign out</button>
+      </div>
+    </aside>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+
+  <dialog id="dialog">
+    <form id="dialog-form" class="form" method="dialog">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <div class="dialog-actions">
+        <button id="dialog-cancel" class="button" type="button">Cancel</button>
+        <button id="dialog-save" class="button primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
